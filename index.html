@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Portal 2026 - Imam Shafi Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #059669; 
+            --primary-hover: #047857;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #d1d5db;
+        }
+
+        body {
+            font-family: 'Poppins', 'Manjari', sans-serif;
+            /* വളരെ ആകർഷകമായ പുതിയ ഗ്രേഡിയൻ്റ് ബാക്ക്ഗ്രൗണ്ട് */
+            background: linear-gradient(135deg, #6ee7b7 0%, #ecfdf5 50%, #a7f3d0 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .form-container {
+            /* ഗ്ലാസ് ഇഫക്റ്റും (Glassmorphism) പുതിയ ഷാഡോയും */
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            max-width: 800px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(5, 150, 105, 0.2);
+            padding: 40px;
+            box-sizing: border-box;
+            border-top: 8px solid var(--primary-color);
+            border-bottom: 8px solid var(--primary-color);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #d1fae5;
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .req-star {
+            color: #ef4444;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background-color: #f9fafb;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15);
+            background-color: #fff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--primary-color);
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            background-color: #f0fdf4;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px;
+        }
+
+        .file-upload:hover {
+            background-color: #d1fae5;
+            transform: translateY(-2px);
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            cursor: pointer;
+            color: var(--primary-color);
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-upload-label svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        #photo-preview {
+            display: none;
+            max-width: 160px;
+            max-height: 180px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+
+        #change-photo-text {
+            display: none;
+            color: #4b5563;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #047857 100%);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 35px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(5, 150, 105, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 20px -3px rgba(5, 150, 105, 0.5);
+        }
+
+        .section-title {
+            grid-column: 1 / -1;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(90deg, var(--primary-color) 0%, #10b981 100%);
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(5, 150, 105, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-container {
+                padding: 25px 20px;
+                border-radius: 12px;
+            }
+            .header h1 {
+                font-size: 24px;
+            }
+            body {
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="header">
+            <h1>MUNAVIRUL ISLAM IMAM SHAFI JUNIOR COLLEGE</h1>
+            <p>Admission Application Form 2026</p>
+        </div>
+
+        <form id="admissionForm">
+            <div class="form-grid">
+                
+                <div class="section-title">1. Personal Details / വ്യക്തിഗത വിവരങ്ങൾ</div>
+                
+                <div class="form-group full-width">
+                    <label>Name of Student: <span class="req-star">*</span></label>
+                    <input type="text" name="student_name" required placeholder="Enter student's full name">
+                </div>
+
+                <div class="form-group">
+                    <label>House Name: <span class="req-star">*</span></label>
+                    <input type="text" name="house_name" required placeholder="Enter house name">
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth: <span class="req-star">*</span></label>
+                    <input type="date" name="dob" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Aadhaar No: <span class="req-star">*</span></label>
+                    <input type="text" name="aadhaar_no" required minlength="12" maxlength="12" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 12);" placeholder="12 അക്ക ആധാർ നമ്പർ നൽകുക">
+                </div>
+
+                <div class="section-title">2. Family Details / കുടുംബ വിവരങ്ങൾ</div>
+
+                <div class="form-group">
+                    <label>Father Name: <span class="req-star">*</span></label>
+                    <input type="text" name="father_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Job of Father:</label>
+                    <input type="text" name="father_job">
+                </div>
+
+                <div class="form-group">
+                    <label>Name Of Mother: <span class="req-star">*</span></label>
+                    <input type="text" name="mother_name" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Is Father Your Guardian? / പിതാവാണോ രക്ഷിതാവ്?: <span class="req-star">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="is_father_guardian" value="Yes" required> Yes / അതേ
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="is_father_guardian" value="No"> No / അല്ല
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Guardian Relation / കുട്ടിയുമായുള്ള ബന്ധം:</label>
+                    <input type="text" name="guardian_relation" placeholder="If NO, specify the relation (e.g., Uncle, Grandfather)">
+                </div>
+
+                <div class="section-title">3. Contact & Address / വിലാസം</div>
+
+                <div class="form-group full-width">
+                    <label>Address: <span class="req-star">*</span></label>
+                    <textarea name="address" required placeholder="Enter complete address"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Panchayath: <span class="req-star">*</span></label>
+                    <input type="text" name="panchayath" required>
+                </div>
+
+                <div class="form-group">
+                    <label>State: <span class="req-star">*</span></label>
+                    <select name="state" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>District: / ജില്ല തിരഞ്ഞെടുക്കുക <span class="req-star">*</span></label>
+                    <select name="district" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="Kasaragod">Kasaragod</option>
+                        <option value="Kannur">Kannur</option>
+                        <option value="Wayanad">Wayanad</option>
+                        <option value="Kozhikode">Kozhikode</option>
+                        <option value="Malappuram">Malappuram</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact No: <span class="req-star">*</span></label>
+                    <input type="text" name="contact_no" required minlength="10" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" placeholder="10 അക്ക മൊബൈൽ നമ്പർ">
+                </div>
+
+                <div class="form-group">
+                    <label>Whatsapp No: <span class="req-star">*</span></label>
+                    <input type="text" name="whatsapp_no" required minlength="10" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);" placeholder="10 അക്ക വാട്സ്ആപ്പ് നമ്പർ">
+                </div>
+
+                <div class="section-title">4. Educational Background / വിദ്യാഭ്യാസ വിവരങ്ങൾ</div>
+
+                <div class="form-group">
+                    <label>Name of Madrassa studied:</label>
+                    <input type="text" name="madrassa_name">
+                </div>
+
+                <div class="form-group">
+                    <label>The class completed (Madrassa): / ക്ലാസ്</label>
+                    <select name="madrassa_class">
+                        <option value="" disabled selected>Select Class</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Name of School studied:</label>
+                    <input type="text" name="school_name">
+                </div>
+
+                <div class="form-group">
+                    <label>The class completed (School): / ക്ലാസ്</label>
+                    <input type="text" name="school_class" placeholder="e.g., 7th, 8th">
+                </div>
+
+                <div class="section-title">5. Upload Photo / ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക</div>
+                
+                <div class="form-group full-width">
+                    <div class="file-upload" onclick="document.getElementById('student_photo').click()">
+                        
+                        <img id="photo-preview" src="" alt="Student Photo Preview">
+                        <span id="change-photo-text">Click or drop to change photo</span>
+
+                        <div id="upload-placeholder" class="file-upload-label">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            <span>Click here to upload student's photo <span class="req-star">*</span></span>
+                            <span style="font-size: 12px; color: #6b7280;">(JPG, PNG formats supported)</span>
+                        </div>
+
+                        <input type="file" id="student_photo" name="student_photo" accept="image/*" required onchange="previewImage(event)">
+                    </div>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Application / അപേക്ഷ സമർപ്പിക്കുക</button>
+        </form>
+    </div>
+
+    <script>
+        // നിങ്ങളുടെ ഗൂഗിൾ ആപ്പ് സ്ക്രിപ്റ്റ് ലിങ്ക് ഇവിടെ നൽകാൻ മറക്കരുത്!
+        const scriptURL = "https://script.google.com/macros/s/AKfycbxy4YyoFBpLBcPOKCq--6xxeC2bTQ2-FDk7WPo1cE8bQ9B1qqzMPGWgUZChQePHmmvnFQ/exec"; 
+
+        function previewImage(event) {
+            const input = event.target;
+            const preview = document.getElementById('photo-preview');
+            const placeholder = document.getElementById('upload-placeholder');
+            const changeText = document.getElementById('change-photo-text');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block'; 
+                    placeholder.style.display = 'none'; 
+                    changeText.style.display = 'block'; 
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        document.getElementById("admissionForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.querySelector(".submit-btn");
+            submitBtn.innerText = "Submitting... Please wait";
+            submitBtn.disabled = true;
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+
+            const fileInput = document.getElementById("student_photo");
+            const file = fileInput.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    data.photoBase64 = event.target.result;
+                    sendData(data, submitBtn);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                sendData(data, submitBtn);
+            }
+        });
+
+        function sendData(data, submitBtn) {
+            fetch(scriptURL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(result => {
+                if(result.result === "success") {
+                    alert("Admission Application Submitted Successfully!");
+                    document.getElementById("admissionForm").reset();
+                    
+                    document.getElementById('photo-preview').style.display = 'none';
+                    document.getElementById('photo-preview').src = '';
+                    document.getElementById('upload-placeholder').style.display = 'flex';
+                    document.getElementById('change-photo-text').style.display = 'none';
+
+                } else {
+                    alert("Error: " + result.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("Network error. Please check your connection and try again.");
+            })
+            .finally(() => {
+                submitBtn.innerText = "Submit Application / അപേക്ഷ സമർപ്പിക്കുക";
+                submitBtn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
